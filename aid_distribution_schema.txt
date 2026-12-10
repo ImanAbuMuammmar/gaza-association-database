@@ -1,0 +1,113 @@
+erDiagram
+    BENEFICIARIES ||--o{ AID_REQUESTS : submits
+    EMPLOYEES ||--o{ AID_REQUESTS : handles
+    EMPLOYEES ||--o{ AID_DISTRIBUTIONS : delivers
+    
+    AID_REQUESTS ||--|{ REQUEST_AID_DETAILS : contains
+    AID_TYPES ||--o{ REQUEST_AID_DETAILS : specified_in
+    
+    AID_REQUESTS ||--o{ AID_DISTRIBUTIONS : results_in
+    AID_DISTRIBUTIONS ||--|{ DISTRIBUTION_INVENTORY : includes
+    INVENTORY ||--o{ DISTRIBUTION_INVENTORY : allocated_from
+    
+    AID_TYPES ||--|{ INVENTORY : categorizes
+    
+    DONORS ||--o{ DONATIONS : makes
+    DONATIONS ||--|{ DONATION_DETAILS : contains
+    DONATION_TYPES ||--o{ DONATION_DETAILS : classified_as
+
+    BENEFICIARIES {
+        NUMBER(12) beneficiary_id PK
+        varchar2(100) full_name
+        varchar2(20) national_id
+        varchar2(20) phone
+        varchar2(200) address
+        varchar2(50) beneficiary_type
+        NUMBER(50) family_members
+        date birth_date
+        varchar2(10) gender
+    }
+
+    AID_REQUESTS {
+        NUMBER(12) request_id PK
+        NUMBER(12) beneficiary_id FK
+        NUMBER(12) employee_id FK
+        date request_date
+        varchar2(50) request_status
+        varchar2(500) notes
+    }
+
+    REQUEST_AID_DETAILS {
+        NUMBER(12) request_id PK,FK
+        NUMBER(12) aid_type_id PK,FK
+        NUMBER(10) estimated_amount
+        NUMBER(10) estimated_qty
+    }
+
+    AID_TYPES {
+        NUMBER(12) aid_type_id PK
+        varchar2(100) aid_name
+        varchar2(100) aid_category
+        varchar2(500) description
+    }
+
+    AID_DISTRIBUTIONS {
+        NUMBER(12) distribution_id PK
+        NUMBER(12) request_id FK
+        NUMBER(12) beneficiary_id FK
+        NUMBER(12) employee_id FK
+        date distribution_date
+        NUMBER(10) total_amount
+    }
+
+    INVENTORY {
+        NUMBER(12) item_id PK
+        NUBER(12) aid_type_id FK
+        varchar2(100) item_name
+        NUMBER(12) quantity
+        date expiry_date
+    }
+
+    DISTRIBUTION_INVENTORY {
+        NUMBER(12) distribution_id PK,FK
+        NUMBER(12) item_id PK,FK
+        NUMBER(10) distributed_qty
+    }
+
+    EMPLOYEES {
+        NUMBER(12) employee_id PK
+        varchar2(100) employee_name
+        varchar2(50) role
+        varchar2(20) phone
+        date hire_date
+        number(1) is_available
+    }
+
+    DONORS {
+        NUMBER(12) donor_id PK
+        varchar2(100) donor_name
+        varchar2(50) donor_type
+        varchar2(20) phone
+        varchar2(500) address
+    }
+
+    DONATIONS {
+        NUMBER(12) donation_id PK
+        NUMBER(12) donor_id FK
+        date donation_date
+        NUMBER(10) donation_amount
+        varchar2(50) method
+    }
+
+    DONATION_DETAILS {
+        NUMBER(12) donation_id PK,FK
+        NUMBER(12) donation_type_id PK,FK
+        NUMBER(10) amount
+        varchar2(500) description
+    }
+
+    DONATION_TYPES {
+        NUMBER(12) donation_type_id PK
+        varchar2(100) type_name
+        varchar2(500) description
+    }
